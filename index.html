@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Joy Pan · Game Developer</title>
-  <meta name="description" content="Joy (Jiayi) Pan’s game development portfolio, featuring 2D gameplay systems, audio implementation, and rapid prototyping.">
+  <meta name="description"
+    content="Joy (Jiayi) Pan’s game development portfolio, featuring 2D gameplay systems, audio implementation, and rapid prototyping.">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Lora:wght@400;700&amp;display=swap">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Lora:wght@400;700&amp;display=swap">
   <link rel="stylesheet" href="style.css?v=3">
   <script src="script.js?v=3" defer></script>
 </head>
@@ -34,6 +37,7 @@
   </nav>
 
   <main>
+    <!-- #region timeline -->
     <div class="journey">
       <div class="stage">
         <section id="home" tabindex="-1" aria-label="Home">
@@ -45,7 +49,10 @@
             </div>
             <div class="intro-text">
               <h1><span>Hello! I'm</span> Joy (Jiayi) Pan,</h1>
-              <p>a game developer focused on <strong>2D gameplay systems</strong>, audio implementation, rapid prototyping, <span>and tools that support iterative design.</span></p>
+              <p>a <strong>gameplay engineer</strong> focused on
+                gameplay system design and implementation,
+                UI development, and audio integration.
+              </p>
             </div>
           </div>
         </section>
@@ -54,31 +61,45 @@
           <h2 id="projects-title">Projects</h2>
           <ol class="timeline">
             <li>
-              <time datetime="2026">2026</time>
+              <time class="project-status">Ongoing</time>
+              <button class="project-card glass" aria-haspopup="dialog" aria-controls="project-line-by-line">
+                <span class="cover">
+                  <img src="images/line-by-line.png" alt="Line by Line">
+                </span>
+                <strong>Line by Line</strong>
+                <span>Audio Engineer</span>
+              </button>
+            </li>
+
+            <li>
+              <time class="project-status">2026.8</time>
+              <button class="project-card glass" aria-haspopup="dialog" aria-controls="project-mr-bladder">
+                <span class="cover">
+                  <img src="images/mr-bladder-has-to-go.png" alt="Mr.Bladder Has To Go">
+                </span>
+                <strong>Mr.Bladder Has To Go</strong>
+                <span>Gameplay Engineer</span>
+              </button>
+            </li>
+
+            <li>
+              <time class="project-status">2026.8</time>
               <button class="project-card glass" aria-haspopup="dialog" aria-controls="project-nudge">
-                <span class="cover nudge"><img src="images/nudge2.png" alt=""></span>
-                <strong>Nudge</strong>
-                <span>Game Engineer</span>
+                <span class="cover nudge"><img src="images/nudge-cover.jpg" alt=""></span>
+                <strong>nudge</strong>
+                <span>Gameplay Engineer</span>
               </button>
             </li>
             <li>
-              <time datetime="2025">2025</time>
-              <button class="project-card glass" aria-haspopup="dialog" aria-controls="project-sushirat">
-                <span class="cover sushirat"><img src="images/card1.png" alt=""><img src="images/card2.png" alt=""><img src="images/card3.png" alt=""></span>
-                <strong>SushiRat Revolution</strong>
-                <span>Game Designer</span>
+              <time class="project-status">2026.5</time>
+              <button class="project-card glass" aria-haspopup="dialog" aria-controls="project-astrochef">
+                <span class="cover"><img src="images/astrochef-cover.png" alt=""></span>
+                <strong>AstroChef</strong>
+                <span>Game Engineer/Designer</span>
               </button>
             </li>
             <li>
-              <time datetime="2025">2025</time>
-              <button class="project-card glass" aria-haspopup="dialog" aria-controls="project-monstory">
-                <span class="cover monstory"><img src="images/monstory1.jpg" alt=""></span>
-                <strong>Monstory</strong>
-                <span>Narrative Systems Designer</span>
-              </button>
-            </li>
-            <li>
-              <time datetime="2025">2025</time>
+              <time datetime="2025">2025.12</time>
               <button class="project-card glass" aria-haspopup="dialog" aria-controls="project-alchemist">
                 <span class="cover alchemist"><img src="images/alchemist1.png" alt=""></span>
                 <strong>Untitled Alchemist Simulator</strong>
@@ -86,18 +107,37 @@
               </button>
             </li>
             <li>
-              <time datetime="2024">2024</time>
+              <time datetime="2025">2025.10</time>
+              <button class="project-card glass" aria-haspopup="dialog" aria-controls="project-monstory">
+                <span class="cover monstory"><img src="images/monstory1.jpg" alt=""></span>
+                <strong>Monstory</strong>
+                <span>Game Designer</span>
+              </button>
+            </li>
+            <li>
+              <time datetime="2025">2025.9</time>
+              <button class="project-card glass" aria-haspopup="dialog" aria-controls="project-sushirat">
+                <span class="cover sushirat"><img src="images/card1.png" alt=""><img src="images/card2.png" alt=""><img
+                    src="images/card3.png" alt=""></span>
+                <strong>SushiRat Revolution</strong>
+                <span>Game Designer</span>
+              </button>
+            </li>
+            <li>
+              <time datetime="2024">2024.10</time>
               <button class="project-card glass" aria-haspopup="dialog" aria-controls="project-lamplighter">
-                <span class="cover lamplighter"><img src="images/lamplighter2.png" alt=""></span>
+                <span class="cover lamplighter"><img src="images/lamplighter1.jpg" alt=""></span>
                 <strong>LampLighter</strong>
-                <span>Gameplay &amp; UI Prototyper</span>
+                <span>Gameplay &amp; UI Engineer/Designer</span>
               </button>
             </li>
           </ol>
         </section>
       </div>
     </div>
+    <!-- #endregion -->
 
+    <!-- #region experience -->
     <section id="experience" aria-labelledby="experience-title" tabindex="-1">
       <div class="experience-inner">
         <h2 id="experience-title">Experience</h2>
@@ -112,9 +152,11 @@
             <div class="responsibilities" id="responsibilities-1" tabindex="0" inert>
               <p>Ren’Py · Python</p>
               <h3>Game interfaces</h3>
-              <p>I build and maintain game screens in Ren’Py, using Python and screen language to connect interface elements to the game state.</p>
+              <p>I build and maintain game screens in Ren’Py, using Python and screen language to connect interface
+                elements to the game state.</p>
               <h3>Debugging</h3>
-              <p>I investigate bugs across interface code and game logic, then update how screens respond to player input.</p>
+              <p>I investigate bugs across interface code and game logic, then update how screens respond to player
+                input.</p>
               <h3>Design changes</h3>
               <p>I adjust existing menus and interactions as the design evolves.</p>
             </div>
@@ -146,7 +188,8 @@
             <div class="responsibilities" id="responsibilities-3" tabindex="0" inert>
               <p>Unity · C# · FMOD</p>
               <h3>Camera &amp; arena boundaries</h3>
-              <p>I worked with designers and engineers to implement camera behavior and define where players could move inside the arena.</p>
+              <p>I worked with designers and engineers to implement camera behavior and define where players could move
+                inside the arena.</p>
               <h3>Gameplay events</h3>
               <p>I connected music and sound effects to gameplay and animation events in Unity.</p>
               <h3>Interface feedback</h3>
@@ -163,17 +206,21 @@
             <div class="responsibilities" id="responsibilities-4" tabindex="0" inert>
               <p>Arduino Uno · Computer vision · Ningbo, China</p>
               <h3>Robot control</h3>
-              <p>I programmed the motors of a modular snake robot on an Arduino Uno, writing about 1,000 lines of control code to keep each joint within its mechanical limits.</p>
+              <p>I programmed the motors of a modular snake robot on an Arduino Uno, writing about 1,000 lines of
+                control code to keep each joint within its mechanical limits.</p>
               <h3>Motion patterns</h3>
               <p>I implemented forward movement, head lifting and coordinated serpentine motion.</p>
               <h3>Visual inspection</h3>
-              <p>I collected and annotated images of surface defects for a burr detection project that used edge detection and YOLOv8.</p>
+              <p>I collected and annotated images of surface defects for a burr detection project that used edge
+                detection and YOLOv8.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
+    <!-- #endregion -->
 
+    <!-- #region contact-->
     <section id="contact" tabindex="-1" aria-labelledby="contact-title">
       <div class="container">
 
@@ -192,20 +239,39 @@
 
             <div class="social-links">
               <a href="mailto:joypan@usc.edu" class="social-btn" aria-label="Email">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
               </a>
 
-              <a href="https://github.com/Chaos1009" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              <a href="https://github.com/Chaos1009" target="_blank" rel="noopener noreferrer" class="social-btn"
+                aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path
+                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                  </path>
+                </svg>
               </a>
 
-              <a href="https://www.linkedin.com/in/jiayi-pan-joy/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              <a href="https://www.linkedin.com/in/jiayi-pan-joy/" target="_blank" rel="noopener noreferrer"
+                class="social-btn" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
               </a>
 
-              <a href="https://itch.io/profile/joypan" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="itch.io profile">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M1.5 6.3 4 2.5H20l2.5 3.8a2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 1 1-4.2 0zM3.3 9.8V20a1.5 1.5 0 0 0 1.5 1.5h14.4a1.5 1.5 0 0 0 1.5-1.5V9.8M7 17.5q1-7 5-4.8 4-2.2 5 4.8l-2.6-1.7H9.6z"/>
+              <a href="https://joypan.itch.io/" target="_blank" rel="noopener noreferrer" class="social-btn"
+                aria-label="itch.io profile">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path
+                    d="M1.5 6.3 4 2.5H20l2.5 3.8a2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 1 1-4.2 0zM3.3 9.8V20a1.5 1.5 0 0 0 1.5 1.5h14.4a1.5 1.5 0 0 0 1.5-1.5V9.8M7 17.5q1-7 5-4.8 4-2.2 5 4.8l-2.6-1.7H9.6z" />
                 </svg>
               </a>
             </div>
@@ -214,10 +280,13 @@
         </div>
       </div>
     </section>
+    <!-- #endregion -->
 
+    <!-- #region cv -->
     <section id="cv" tabindex="-1" aria-labelledby="cv-title">
       <div class="container">
-        <h2 id="cv-title"><a href="cv.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Curriculum Vitae in a new tab">Curriculum Vitae</a></h2>
+        <h2 id="cv-title"><a href="cv.pdf" target="_blank" rel="noopener noreferrer"
+            aria-label="View Curriculum Vitae in a new tab">Curriculum Vitae</a></h2>
         <div class="cv-wrapper">
           <object type="application/pdf" data="cv.pdf#view=Fit&amp;pagemode=none" aria-label="Jiayi Pan CV">
             <a href="cv.pdf" target="_blank" rel="noopener noreferrer">View CV in a new tab</a>
@@ -228,29 +297,36 @@
         </div>
       </div>
     </section>
+    <!-- #endregion -->
   </main>
 
+  <!-- #region project details -->
+  <!-- #endregion -->
   <div class="project-panel glass" role="dialog" hidden>
     <button class="close" aria-label="Close project"></button>
     <div class="project-scroll" tabindex="0">
-      <article id="project-nudge" hidden>
+      <article id="project-line-by-line" hidden>
         <div class="project-meta">
           <strong>Game Engineer</strong>
           <p>Sep 2025 – Aug 2026</p>
           <p>Unity · C# · FMOD</p>
           <div class="store-links">
-            <a class="glass" href="https://store.steampowered.com/app/4516490/nudge/" target="_blank" rel="noopener noreferrer">View on Steam<span aria-hidden="true">↗</span></a>
+            <a class="glass" href="https://store.steampowered.com/app/4516490/nudge/" target="_blank"
+              rel="noopener noreferrer">View on Steam<span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div class="project-copy">
           <h2 id="nudge-title">Nudge</h2>
           <p>USC Games MFA Capstone</p>
           <h3>Physics &amp; interaction</h3>
-          <p>I built pixel-perfect 2D colliders for the game’s props. The collision shapes follow the edges players see on screen.</p>
+          <p>I built pixel-perfect 2D colliders for the game’s props. The collision shapes follow the edges players see
+            on screen.</p>
           <h3>Screenshot mode</h3>
-          <p>I added camera controls and high-resolution capture so players could frame a scene and save a screenshot in the game.</p>
+          <p>I added camera controls and high-resolution capture so players could frame a scene and save a screenshot in
+            the game.</p>
           <h3>Gameplay iteration</h3>
-          <p>I made reusable prefabs, then used playtest feedback to refine interactions and the timing of player feedback.</p>
+          <p>I made reusable prefabs, then used playtest feedback to refine interactions and the timing of player
+            feedback.</p>
           <h3>Audio implementation</h3>
           <p>I connected sound effects and dynamic music to gameplay through FMOD.</p>
           <h3>Save system</h3>
@@ -262,7 +338,105 @@
           </div>
         </div>
       </article>
-
+      <article id="project-mr-bladder" hidden>
+        <div class="project-meta">
+          <strong>Game Engineer</strong>
+          <p>Sep 2025 – Aug 2026</p>
+          <p>Unity · C# · FMOD</p>
+          <div class="store-links">
+            <a class="glass" href="https://store.steampowered.com/app/4516490/nudge/" target="_blank"
+              rel="noopener noreferrer">View on Steam<span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="project-copy">
+          <h2 id="nudge-title">Nudge</h2>
+          <p>USC Games MFA Capstone</p>
+          <h3>Physics &amp; interaction</h3>
+          <p>I built pixel-perfect 2D colliders for the game’s props. The collision shapes follow the edges players see
+            on screen.</p>
+          <h3>Screenshot mode</h3>
+          <p>I added camera controls and high-resolution capture so players could frame a scene and save a screenshot in
+            the game.</p>
+          <h3>Gameplay iteration</h3>
+          <p>I made reusable prefabs, then used playtest feedback to refine interactions and the timing of player
+            feedback.</p>
+          <h3>Audio implementation</h3>
+          <p>I connected sound effects and dynamic music to gameplay through FMOD.</p>
+          <h3>Save system</h3>
+          <p>I worked on saving player progress and restoring game state between sessions.</p>
+          <div class="gallery" aria-label="Nudge gallery">
+            <a href="images/nudge1.jpg"><img src="images/nudge1.jpg" alt="Nudge game overview" loading="lazy"></a>
+            <a href="images/nudge2.png"><img src="images/nudge2.png" alt="Nudge title screen" loading="lazy"></a>
+            <a href="images/nudge3.jpg"><img src="images/nudge3.jpg" alt="Nudge exhibition setup" loading="lazy"></a>
+          </div>
+        </div>
+      </article>
+      <article id="project-nudge" hidden>
+        <div class="project-meta">
+          <strong>Game Engineer</strong>
+          <p>Sep 2025 – Aug 2026</p>
+          <p>Unity · C# · FMOD</p>
+          <div class="store-links">
+            <a class="glass" href="https://store.steampowered.com/app/4516490/nudge/" target="_blank"
+              rel="noopener noreferrer">View on Steam<span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="project-copy">
+          <h2 id="nudge-title">Nudge</h2>
+          <p>USC Games MFA Capstone</p>
+          <h3>Physics &amp; interaction</h3>
+          <p>I built pixel-perfect 2D colliders for the game’s props. The collision shapes follow the edges players see
+            on screen.</p>
+          <h3>Screenshot mode</h3>
+          <p>I added camera controls and high-resolution capture so players could frame a scene and save a screenshot in
+            the game.</p>
+          <h3>Gameplay iteration</h3>
+          <p>I made reusable prefabs, then used playtest feedback to refine interactions and the timing of player
+            feedback.</p>
+          <h3>Audio implementation</h3>
+          <p>I connected sound effects and dynamic music to gameplay through FMOD.</p>
+          <h3>Save system</h3>
+          <p>I worked on saving player progress and restoring game state between sessions.</p>
+          <div class="gallery" aria-label="Nudge gallery">
+            <a href="images/nudge1.jpg"><img src="images/nudge1.jpg" alt="Nudge game overview" loading="lazy"></a>
+            <a href="images/nudge2.png"><img src="images/nudge2.png" alt="Nudge title screen" loading="lazy"></a>
+            <a href="images/nudge3.jpg"><img src="images/nudge3.jpg" alt="Nudge exhibition setup" loading="lazy"></a>
+          </div>
+        </div>
+      </article>
+      <article id="project-astrochef" hidden>
+        <div class="project-meta">
+          <strong>Game Engineer</strong>
+          <p>Sep 2025 – Aug 2026</p>
+          <p>Unity · C# · FMOD</p>
+          <div class="store-links">
+            <a class="glass" href="https://store.steampowered.com/app/4516490/nudge/" target="_blank"
+              rel="noopener noreferrer">View on Steam<span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="project-copy">
+          <h2 id="nudge-title">Nudge</h2>
+          <p>USC Games MFA Capstone</p>
+          <h3>Physics &amp; interaction</h3>
+          <p>I built pixel-perfect 2D colliders for the game’s props. The collision shapes follow the edges players see
+            on screen.</p>
+          <h3>Screenshot mode</h3>
+          <p>I added camera controls and high-resolution capture so players could frame a scene and save a screenshot in
+            the game.</p>
+          <h3>Gameplay iteration</h3>
+          <p>I made reusable prefabs, then used playtest feedback to refine interactions and the timing of player
+            feedback.</p>
+          <h3>Audio implementation</h3>
+          <p>I connected sound effects and dynamic music to gameplay through FMOD.</p>
+          <h3>Save system</h3>
+          <p>I worked on saving player progress and restoring game state between sessions.</p>
+          <div class="gallery" aria-label="Nudge gallery">
+            <a href="images/nudge1.jpg"><img src="images/nudge1.jpg" alt="Nudge game overview" loading="lazy"></a>
+            <a href="images/nudge2.png"><img src="images/nudge2.png" alt="Nudge title screen" loading="lazy"></a>
+            <a href="images/nudge3.jpg"><img src="images/nudge3.jpg" alt="Nudge exhibition setup" loading="lazy"></a>
+          </div>
+        </div>
+      </article>
       <article id="project-sushirat" hidden>
         <div class="project-meta">
           <strong>Game Designer</strong>
@@ -273,22 +447,29 @@
           <h2 id="sushirat-title">SushiRat Revolution</h2>
           <p>A tabletop adaptation of Up the River</p>
           <h3>Board movement</h3>
-          <p>I worked with three other designers to turn movement along a shared route into a choice between racing ahead and blocking.</p>
+          <p>I worked with three other designers to turn movement along a shared route into a choice between racing
+            ahead and blocking.</p>
           <h3>Action cards</h3>
-          <p>I designed cards that change how far players can move. A player who falls behind can use the deck to find a way back into the race.</p>
+          <p>I designed cards that change how far players can move. A player who falls behind can use the deck to find a
+            way back into the race.</p>
           <h3>Risk and reward</h3>
-          <p>I adjusted the trade-off between a safe move and a riskier play that interferes with another player’s route.</p>
+          <p>I adjusted the trade-off between a safe move and a riskier play that interferes with another player’s
+            route.</p>
           <h3>Playtesting</h3>
-          <p>We revised the rules together, looking at how movement choices, blocking and the resource economy affected each other.</p>
+          <p>We revised the rules together, looking at how movement choices, blocking and the resource economy affected
+            each other.</p>
           <div class="gallery" aria-label="SushiRat Revolution gallery">
             <a href="images/card1.png"><img src="images/card1.png" alt="SushiRat card 1 · Move 0" loading="lazy"></a>
             <a href="images/card2.png"><img src="images/card2.png" alt="SushiRat card 2 · Move 1" loading="lazy"></a>
             <a href="images/card3.png"><img src="images/card3.png" alt="SushiRat card 3 · Move 2" loading="lazy"></a>
             <a href="images/card4.png"><img src="images/card4.png" alt="SushiRat card 4 · Move 3" loading="lazy"></a>
-            <a href="images/card5.png"><img src="images/card5.png" alt="SushiRat card 5 · Move 3, no steal" loading="lazy"></a>
+            <a href="images/card5.png"><img src="images/card5.png" alt="SushiRat card 5 · Move 3, no steal"
+                loading="lazy"></a>
             <a href="images/card6.png"><img src="images/card6.png" alt="SushiRat card 6 · Move 6" loading="lazy"></a>
-            <a href="images/card7.png"><img src="images/card7.png" alt="SushiRat card 7 · Sushi card" loading="lazy"></a>
-            <a href="images/card8.png"><img src="images/card8.png" alt="SushiRat card 8 · California roll" loading="lazy"></a>
+            <a href="images/card7.png"><img src="images/card7.png" alt="SushiRat card 7 · Sushi card"
+                loading="lazy"></a>
+            <a href="images/card8.png"><img src="images/card8.png" alt="SushiRat card 8 · California roll"
+                loading="lazy"></a>
             <a href="images/sushirat1.jpg"><img src="images/sushirat1.jpg" alt="SushiRat playtest" loading="lazy"></a>
             <a href="images/sushirat2.jpg"><img src="images/sushirat2.jpg" alt="SushiRat game board" loading="lazy"></a>
           </div>
@@ -305,7 +486,8 @@
           <h2 id="monstory-title">Monstory</h2>
           <p>A collaborative storytelling game</p>
           <h3>Hidden prompts</h3>
-          <p>Players build one story together. Each person has a private prompt that can take the next part of the story in a surprising direction.</p>
+          <p>Players build one story together. Each person has a private prompt that can take the next part of the story
+            in a surprising direction.</p>
           <h3>Word constraints</h3>
           <p>I used limits on the words players could use to give them a starting point for their next contribution.</p>
           <h3>Shared authorship</h3>
@@ -314,7 +496,8 @@
           <p>I worked on keeping the shared story easy to follow while leaving room for an unexpected turn.</p>
           <div class="gallery" aria-label="Monstory gallery">
             <a href="images/monstory1.jpg"><img src="images/monstory1.jpg" alt="Monstory game box" loading="lazy"></a>
-            <a href="images/monstory2.jpg"><img src="images/monstory2.jpg" alt="Monstory prompt and word cards" loading="lazy"></a>
+            <a href="images/monstory2.jpg"><img src="images/monstory2.jpg" alt="Monstory prompt and word cards"
+                loading="lazy"></a>
           </div>
         </div>
       </article>
@@ -329,18 +512,26 @@
           <h2 id="alchemist-title">Untitled Alchemist Simulator</h2>
           <p>Auctions, negotiation and resource trading</p>
           <h3>Building the economy</h3>
-          <p>I designed a market where players bid on scarce ingredients and trade with one another to complete their plans.</p>
+          <p>I designed a market where players bid on scarce ingredients and trade with one another to complete their
+            plans.</p>
           <h3>Auctions and pricing</h3>
-          <p>I worked on dynamic pricing rules that give players a reason to negotiate, bluff and respond to the bids around the table.</p>
+          <p>I worked on dynamic pricing rules that give players a reason to negotiate, bluff and respond to the bids
+            around the table.</p>
           <h3>Writing the rulebook</h3>
-          <p>I wrote the rulebook and organized the auction and trading rules into phases that players could follow during a turn.</p>
+          <p>I wrote the rulebook and organized the auction and trading rules into phases that players could follow
+            during a turn.</p>
           <h3>Balancing strategies</h3>
-          <p>Our four-person team tested different routes to victory and adjusted the win conditions and action point economy together.</p>
+          <p>Our four-person team tested different routes to victory and adjusted the win conditions and action point
+            economy together.</p>
           <div class="gallery" aria-label="Untitled Alchemist Simulator gallery">
-            <a href="images/alchemist1.png"><img src="images/alchemist1.png" alt="Alchemist board and components" loading="lazy"></a>
-            <a href="images/alchemist2.png"><img src="images/alchemist2.png" alt="Rulebook and auction mechanics" loading="lazy"></a>
-            <a href="images/alchemist3.png"><img src="images/alchemist3.png" alt="Auction phase and ingredients" loading="lazy"></a>
-            <a href="images/alchemist4.png"><img src="images/alchemist4.png" alt="Trading during a playtest" loading="lazy"></a>
+            <a href="images/alchemist1.png"><img src="images/alchemist1.png" alt="Alchemist board and components"
+                loading="lazy"></a>
+            <a href="images/alchemist2.png"><img src="images/alchemist2.png" alt="Rulebook and auction mechanics"
+                loading="lazy"></a>
+            <a href="images/alchemist3.png"><img src="images/alchemist3.png" alt="Auction phase and ingredients"
+                loading="lazy"></a>
+            <a href="images/alchemist4.png"><img src="images/alchemist4.png" alt="Trading during a playtest"
+                loading="lazy"></a>
           </div>
         </div>
       </article>
@@ -351,24 +542,31 @@
           <p>Oct 2024</p>
           <p>Game jam · UI · Audio</p>
           <div class="store-links">
-            <a class="glass" href="https://www.taptap.cn/app/724353?os=pc" target="_blank" rel="noopener noreferrer">View on TapTap<span aria-hidden="true">↗</span></a>
-            <a class="glass" href="https://translate.google.com/translate?sl=auto&amp;tl=en&amp;u=https%3A%2F%2Fwww.taptap.cn%2Fapp%2F724353%3Fos%3Dpc" target="_blank" rel="noopener noreferrer">Translated page<span aria-hidden="true">↗</span></a>
+            <a class="glass" href="https://www.taptap.cn/app/724353?os=pc" target="_blank"
+              rel="noopener noreferrer">View on TapTap<span aria-hidden="true">↗</span></a>
+            <a class="glass"
+              href="https://translate.google.com/translate?sl=auto&amp;tl=en&amp;u=https%3A%2F%2Fwww.taptap.cn%2Fapp%2F724353%3Fos%3Dpc"
+              target="_blank" rel="noopener noreferrer">Translated page<span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div class="project-copy">
           <h2 id="lamplighter-title">LampLighter</h2>
           <p>A game jam prototype</p>
           <h3>Menu systems</h3>
-          <p>I designed and programmed the main and pause menus, from the first screen players see to the controls they use mid-game.</p>
+          <p>I designed and programmed the main and pause menus, from the first screen players see to the controls they
+            use mid-game.</p>
           <h3>Player feedback</h3>
-          <p>I connected menu transitions to player actions so the current state stays clear when entering and leaving gameplay.</p>
+          <p>I connected menu transitions to player actions so the current state stays clear when entering and leaving
+            gameplay.</p>
           <h3>Rapid prototyping</h3>
           <p>I prototyped levels and adjusted pacing and feedback during the jam as we tested the game.</p>
           <h3>Sound design</h3>
           <p>I selected and implemented the background music and gameplay sound effects.</p>
           <div class="gallery" aria-label="LampLighter gallery">
-            <a href="images/lamplighter2.png"><img src="images/lamplighter2.png" alt="LampLighter main menu" loading="lazy"></a>
-            <a href="images/lamplighter1.jpg"><img src="images/lamplighter1.jpg" alt="LampLighter title screen" loading="lazy"></a>
+            <a href="images/lamplighter2.png"><img src="images/lamplighter2.png" alt="LampLighter main menu"
+                loading="lazy"></a>
+            <a href="images/lamplighter1.jpg"><img src="images/lamplighter1.jpg" alt="LampLighter title screen"
+                loading="lazy"></a>
           </div>
         </div>
       </article>
@@ -383,4 +581,5 @@
     </figure>
   </dialog>
 </body>
+
 </html>
