@@ -73,14 +73,14 @@ section:focus {
 h1,
 h2 {
   font-weight: 500;
-  letter-spacing: -.025em;
+  letter-spacing: -.01em;
   line-height: 1.1;
 }
 
 h3 {
   font-size: 1.12em;
   line-height: 1.24;
-  letter-spacing: -.03em;
+  letter-spacing: 0em;
 }
 
 .glass {
@@ -163,7 +163,7 @@ header .on-dark {
 .wordmark {
   font-weight: 700;
   font-size: clamp(23px, 2.55vw, 46px);
-  letter-spacing: -.02em;
+  letter-spacing: 0em;
   line-height: var(--control);
   text-shadow: 0 1px 8px #fff5;
 }
@@ -276,7 +276,7 @@ header .on-dark {
   height: clamp(48px, 14.1svh, 146px);
   font-size: clamp(32px, min(5.8vw, 9.8svh), 100px);
   font-weight: 500;
-  letter-spacing: -.025em;
+  letter-spacing: 0em;
   border-bottom: 1.5px solid #ffffff42;
   transition: padding-left .3s var(--ease);
 }
@@ -285,7 +285,7 @@ header .on-dark {
   font-size: clamp(14px, .27em, 26px);
   width: clamp(42px, 6.25vw, 100px);
   font-weight: 400;
-  letter-spacing: -.02em;
+  letter-spacing: 0em;
   padding-top: .4em;
 }
 
@@ -403,7 +403,7 @@ h1 {
 h1 span {
   display: block;
   font-size: 2.35cqw;
-  letter-spacing: -.02em;
+  letter-spacing: .01em;
   font-weight: 400;
   margin-bottom: 1cqw;
 }
@@ -411,7 +411,7 @@ h1 span {
 .intro-text p {
   font-size: 2.04cqw;
   line-height: 1.42;
-  letter-spacing: -.036em;
+  letter-spacing: .0em;
   margin-top: 1.35cqw;
   max-width: 35.8cqw;
   text-wrap: pretty;
@@ -496,7 +496,7 @@ h1 span {
   width: 100%;
   text-align: center;
   font-weight: 700;
-  letter-spacing: -.03em;
+  letter-spacing: 0em;
   font-size: clamp(16px, 1.65vw, 24px);
   top: calc(var(--stem) * .62);
 }
@@ -514,7 +514,7 @@ h1 span {
   background: rgb(255 255 255 / 66%);
   border-radius: 19px;
   text-align: left;
-  letter-spacing: -.02em;
+  letter-spacing: 0em;
   transition: background-color .25s, box-shadow .25s;
   container-type: inline-size;
 }
@@ -537,7 +537,7 @@ h1 span {
 
 .project-card strong {
   font-size: 8.45cqw;
-  letter-spacing: -.035em;
+  letter-spacing: 0em;
   margin: 8px 0 2px;
 }
 
@@ -616,7 +616,7 @@ h1 span {
   backdrop-filter: blur(5px);
   overflow: hidden;
   font-size: clamp(17px, 1.6vw, 23px);
-  letter-spacing: -.025em;
+  letter-spacing: -.01em;
 }
 
 .project-scroll {
@@ -832,7 +832,7 @@ h1 span {
   -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
   font-size: clamp(16px, 1.6vw, 25px);
-  letter-spacing: -.025em;
+  letter-spacing: .01em;
   transition: height .26s var(--ease), transform .23s var(--ease) .26s,
     opacity .14s ease .48s, background-color .25s;
 }
@@ -871,7 +871,7 @@ h1 span {
 
 .job strong {
   font-size: 1.22em;
-  letter-spacing: -.038em;
+  letter-spacing: 0em;
 }
 
 .plus {
@@ -1123,6 +1123,34 @@ h1 span {
   box-shadow: 0 14px 30px rgba(31, 42, 68, 0.4);
   text-decoration: none;
 }
+
+/* #region Body Typography */
+
+.intro-text p,
+.project-copy p,
+.project-copy li,
+.project-meta,
+.responsibilities p,
+.responsibilities li,
+.contact-text {
+  /* letter-spacing: .015em;
+  word-spacing: .025em; */
+  line-height: 1.65;
+}
+
+/* Space between paragraphs */
+.project-copy p+p,
+.responsibilities p+p {
+  margin-top: .8em;
+}
+
+/* Space between bullet points */
+.project-copy li,
+.responsibilities li {
+  margin-bottom: .1em;
+}
+
+/* #endregion */
 
 
 /* Smaller displays */
