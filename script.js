@@ -8,7 +8,22 @@ const ease = n => n * n * (3 - 2 * n);
 const ramp = (n, start, end) => ease(clamp((n - start) / (end - start)));
 const focus = el => el?.focus({ preventScroll: true });
 
+// #region Scroll tuning — times in ms, distances as fractions of the viewport height.
+const motion = {
+  damping: 85,          // Time constant for following wheel input. Higher feels heavier.
+  resistance: .045,     // Travel needed to leave a resting position.
+  settleDuration: 750,
+  snapRange: .2,
+  zoomStartScale: .24,  // Minimum scale. Never start smaller than the last cover.
+  zoomDistance: .95,    // Scroll distance for each zoom.
+  photoParallax: .9,
+  foregroundParallax: .30,
+  gestureGap: 180       // Silence separating two wheel gestures.
+};
+// #endregion
+
 const main = $('main');
+const journey = $('.journey');
 const stage = $('.stage');
 const home = $('#home');
 const projects = $('#projects');
@@ -17,6 +32,8 @@ const cards = all('.project-card');
 const experience = $('#experience');
 const jobs = all('.exp-card');
 const contact = $('#contact');
+const portrait = $('.contact-image-wrapper');
+const contactInfo = $('.contact-info');
 const cv = $('#cv');
 const landscape = $('.landscape');
 const [, canyon, snow, lookout] = all('.landscape img');
@@ -34,6 +51,7 @@ let geometry;
 let frame;
 let currentSection;
 
+// #region Scroll geometry
 // Measure the untransformed position so resize and reverse scrolling use the same target.
 function inStage(element) {
   let x = 0, y = 0;
@@ -47,13 +65,21 @@ function inStage(element) {
 function measure() {
   const height = stage.clientHeight;
   const width = stage.clientWidth;
+  const previous = geometry;
+  const resized = previous && (width !== previous.width || height !== previous.height);
+  // Resizing may clamp scrollY. For a motion preference change, use the live
+  // position before updating the journey, even if its paint is still queued.
+  const y = resized ? previous.y : scrollY;
   const distance = Math.max(0, timeline.offsetWidth - width);
   const travel = Math.round(distance * 1.55);
-  $('.journey').style.setProperty('--travel', travel + 'px');
-  const previous = geometry;
+  const zoom = reducedMotion.matches ? height : Math.round(height * motion.zoomDistance);
+  journey.style.setProperty('--travel', travel + 'px');
+  journey.style.setProperty('--zoom', zoom + 'px');
   const pdf = $('.cv-wrapper').getBoundingClientRect();
+  const lastCover = inStage(cards.at(-1).querySelector('.cover'));
+  lastCover.x -= distance;
   geometry = {
-    width, height, distance, travel,
+    width, height, distance, travel, zoom, lastCover, workHeight: experience.offsetHeight,
     target: inStage(cards[0].querySelector('.cover')),
     centers: cards.map(card => inStage(card).x + card.offsetWidth / 2),
     experience: experience.offsetTop, contact: contact.offsetTop, cv: cv.offsetTop,
@@ -65,38 +91,97 @@ function measure() {
     })
   };
 
-  for (const job of jobs) {
-    job.style.setProperty('--rise', (jobs[0].offsetTop - job.offsetTop) + 'px');
-  }
-  if (previous && (width !== previous.width || height !== previous.height)) {
-    // Keep the current scene in view on rotation, including behind open overlays.
-    const y = window.scrollY;
-    if (y < previous.height) {
-      window.scrollTo(0, y / previous.height * height);
-    } else if (y <= previous.height + previous.travel) {
-      window.scrollTo(0, height + (y - previous.height) / (previous.travel || 1) * travel);
-    } else {
-      const section = ['cv', 'contact', 'experience'].find(key => y >= previous[key]) || 'experience';
-      window.scrollTo(0, geometry[section] + (y - previous[section]));
-    }
+  // Only these intervals settle. Gaps are the free timeline and the extra
+  // reading space inside any section taller than the viewport.
+  const { experience: work, contact: reach, cv: resume } = geometry;
+  geometry.transitions = [
+    [0, zoom], [zoom + travel, work], [reach - height, reach], [resume - height, resume]
+  ];
+  geometry.stops = [...geometry.transitions.flat(), resume + cv.offsetHeight - height];
+
+  const rows = jobs.map(job => job.offsetTop);
+  jobs.forEach((job, i) => job.style.setProperty('--rise', (rows[0] - rows[i]) + 'px'));
+  if (previous && (resized || geometry.stops.some((stop, i) => stop !== previous.stops[i]))) {
+    // Preserve the fraction of the current interval, including behind a panel.
+    const i = previous.stops.findIndex(stop => stop >= y);
+    const start = previous.stops[i - 1] || 0;
+    const fraction = (y - start) / (previous.stops[i] - start || 1);
+    const next = geometry.stops[i - 1] || 0;
+    const destination = previous.stops.indexOf(pendingDestination(previous.height));
+    cancelMotion();
+    window.scrollTo(0, i < 0 ? geometry.stops.at(-1) : next + fraction * (geometry.stops[i] - next));
+    if (destination >= 0) settle(geometry.stops[destination]);
   }
   paint();
 }
+// #endregion
+
+// #region About to Projects
+// Both zooms crop toward a cover's center without stretching the composition.
+function zoomToCover(element, target, shrink, lift = 0, minScale = 0) {
+  const { width } = geometry;
+  const height = element === experience ? geometry.workHeight : geometry.height;
+  const endScale = Math.max(minScale, target.width / width, target.height / height);
+  const scale = 1 + (endScale - 1) * shrink;
+  const x = (target.x + (target.width - width * endScale) / 2) * shrink;
+  const yOffset = (target.y + (target.height - height * endScale) / 2) * shrink;
+  const cropX = (width - target.width / endScale) * shrink ** 3 / 2;
+  const cropY = (height - target.height / endScale) * shrink ** 3 / 2;
+  element.style.transform = `translate3d(${x}px, ${yOffset - lift}px, 0) scale(${scale})`;
+  element.style.clipPath = `inset(${cropY}px ${cropX}px round ${13 * shrink / scale}px)`;
+}
+
+function paintHome(shrink) {
+  zoomToCover(home, geometry.target, shrink);
+  home.style.setProperty('--mini', ramp(shrink, 0, .16));
+  home.style.opacity = 1 - ramp(shrink, .68, 1);
+  home.inert = shrink >= .95;
+}
+// #endregion
+
+// #region Projects to Experience
+function paintExperience(release, y) {
+  const zooming = !reducedMotion.matches && release < 1;
+  if (zooming && release > 0) {
+    // Cancel the section's natural approach from below while it is pinned.
+    zoomToCover(experience, geometry.lastCover, 1 - release,
+      geometry.experience - y, motion.zoomStartScale);
+  } else {
+    // Remove the compositing layer entirely for sharp text and normal tall-page scrolling.
+    experience.style.transform = experience.style.clipPath = '';
+  }
+  experience.style.opacity = zooming ? ramp(release, 0, .13) : '';
+  experience.style.pointerEvents = zooming && release < .8 ? 'none' : '';
+  experience.style.setProperty('--mini', zooming ? 1 - ramp(release, .94, 1) : 0);
+}
+// #endregion
+
+// #region Experience to Contact
+function paintContact(progress) {
+  // Keep the stacked portrait clear of the heading. Transform its wrapper so
+  // the existing tilt and hover animation remain independent.
+  const stacked = geometry.width <= 900;
+  const remaining = reducedMotion.matches ? 0 : (1 - progress) * geometry.height;
+  const text = motion.foregroundParallax * (stacked ? .6 : 1);
+  const photo = stacked ? Math.min(motion.photoParallax, text + 22 / geometry.height) : motion.photoParallax;
+  portrait.style.transform = remaining ? `translate3d(0,${remaining * photo}px,0)` : '';
+  contactInfo.style.transform = remaining ? `translate3d(0,${remaining * text}px,0)` : '';
+}
+// #endregion
 
 function paint() {
-  frame = 0;
-  const { height, width, travel, distance, target } = geometry;
-  const y = Math.max(0, window.scrollY);
-  const progress = clamp(y / height);
+  const { height, zoom, travel, distance } = geometry;
+  const y = geometry.y = Math.max(0, window.scrollY);
+  const progress = clamp(y / zoom);
   const shrink = reducedMotion.matches ? Number(progress >= .5) : ease(progress);
-  const browse = clamp((y - height) / (travel || 1));
-  const release = ramp(y, geometry.experience - height, geometry.experience);
+  const browse = clamp((y - zoom) / (travel || 1));
+  const release = ramp(y, zoom + travel, geometry.experience);
   const intoContact = ramp(y, geometry.contact - height, geometry.contact);
   const intoCV = ramp(y, geometry.cv - height, geometry.cv);
   const canyonAmount = ramp(shrink, .035, .74);
 
   canyon.style.opacity = canyonAmount;
-  snow.style.opacity = release;
+  snow.style.opacity = reducedMotion.matches ? release : ramp(release, .65, 1);
   lookout.style.opacity = intoContact * (1 - intoCV);
   landscape.style.setProperty('--wash', .54 - .03 * canyonAmount + .09 * release);
 
@@ -107,18 +192,9 @@ function paint() {
       line > geometry.pdfTop && line < Math.min(geometry.pdfTop + 56, geometry.pdfBottom));
   }
 
-  // Crop to the cover's aspect ratio as Home shrinks, without stretching the photos.
-  const endScale = Math.max(target.width / width, target.height / height);
-  const scale = 1 + (endScale - 1) * shrink;
-  const x = (target.x + (target.width - width * endScale) / 2) * shrink;
-  const yOffset = (target.y + (target.height - height * endScale) / 2) * shrink;
-  const cropX = (width - target.width / endScale) * shrink ** 3 / 2;
-  const cropY = (height - target.height / endScale) * shrink ** 3 / 2;
-  home.style.transform = `translate3d(${x}px, ${yOffset}px, 0) scale(${scale})`;
-  home.style.clipPath = `inset(${cropY}px ${cropX}px round ${13 * shrink / scale}px)`;
-  home.style.setProperty('--mini', ramp(shrink, 0, .16));
-  home.style.opacity = 1 - ramp(shrink, .68, 1);
-  home.inert = shrink >= .95;
+  paintHome(shrink);
+  paintExperience(release, y);
+  paintContact(intoContact);
 
   const offset = browse * distance;
   timeline.style.transform = `translate3d(${-offset}px, 0, 0)`;
@@ -138,16 +214,257 @@ function paint() {
   }
 }
 
-function requestPaint() {
-  if (!frame) frame = requestAnimationFrame(paint);
+// #region Section resistance and settling
+// scrollY is the only position used for rendering. A gesture has a bounded
+// destination, never a second, independently scrolling canvas.
+let drive = null;
+let arrival = null;
+let nativeStart = null;
+let touching = false;
+let idleTimer;
+
+function cancelMotion() {
+  clearTimeout(idleTimer);
+  drive = arrival = nativeStart = null;
 }
 
-window.addEventListener('scroll', requestPaint, { passive: true });
+function requestPaint() {
+  if (!frame) frame = requestAnimationFrame(tick);
+}
+
+function settle(to) {
+  const from = scrollY;
+
+  if (Math.abs(to - from) <= 1) {
+    drive = null;
+    return;
+  }
+
+  const fraction = clamp(
+    Math.abs(to - from) / geometry.height
+  );
+
+  const duration = Math.max(
+    280,
+    motion.settleDuration * Math.sqrt(fraction)
+  );
+
+  drive = {
+    from,
+    to,
+    startedAt: performance.now(),
+    duration
+  };
+
+  requestPaint();
+}
+
+function pendingDestination(height) {
+  if (!drive || drive.to !== undefined) return drive?.to;
+
+  const y = scrollY;
+  const range = height * motion.snapRange;
+
+  if (Math.abs(y - drive.end) <= range) {
+    return drive.end;
+  }
+
+  if (Math.abs(y - drive.start) <= range) {
+    return drive.start;
+  }
+
+  return y;
+}
+
+function tick(now) {
+  frame = 0;
+  if (drive?.to !== undefined) {
+    const { from, to, startedAt, duration } = drive;
+    const t = duration ? clamp((now - startedAt) / duration) : 1;
+    window.scrollTo(0, from + (to - from) * ease(t));
+    if (t === 1) drive = null;
+  } else if (drive) {
+    followWheel(now);
+  }
+  if (drive) requestPaint();
+  paint();
+}
+
+// Follow wheel input at the same rate on 60 Hz and 120 Hz displays.
+function followWheel(now) {
+  const dt = Math.max(0, now - drive.frame);
+  drive.frame = now;
+  const delta = drive.target - scrollY;
+  if (Math.abs(delta) > 1) {
+    // A subpixel scrollBy can round to zero forever near the destination.
+    const step = Math.max(1, Math.abs(delta) * (1 - Math.exp(-dt / motion.damping)));
+    const limit = geometry.height * dt / 300;
+    window.scrollBy(0, Math.sign(delta) * Math.min(step, limit));
+  }
+  if (drive.target === drive.end && Math.abs(delta) <= 1) {
+    window.scrollTo(0, drive.end);
+    arrival = { direction: drive.direction, last: drive.last, size: drive.size, since: now };
+    drive = null;
+  } else if (now - drive.last > motion.gestureGap) {
+    settle(pendingDestination(geometry.height));
+  }
+}
+
+// Ignore only the fading tail of a gesture that just reached a boundary.
+// Reversing, accelerating again or maintaining pressure releases it.
+function isMomentum(direction, size, now) {
+  if (!arrival) return false;
+  const continued = direction === arrival.direction && now - arrival.last < motion.gestureGap;
+  const renewed = size > arrival.size * 1.35 + 2;
+  // A decaying trackpad flick often repeats the same rounded delta for a
+  // few frames. Measure sustained pressure since the last drop in speed.
+  if (size < arrival.size * .88) {
+    arrival.since = now;
+    arrival.size = size;
+  }
+  const sustained = now - arrival.since > (size >= 6 ? 170 : 380);
+  if (!continued || renewed || sustained) {
+    arrival = null;
+    return false;
+  }
+  arrival.last = now;
+  return true;
+}
+
+function onWheel(event) {
+  if (menuOpen || project || lightbox.open || reducedMotion.matches || event.defaultPrevented ||
+    event.ctrlKey || event.metaKey || event.shiftKey || !event.deltaY) return;
+  const inner = event.target.closest?.('.responsibilities');
+  if (inner && (event.deltaY < 0 ? inner.scrollTop > 0 :
+    inner.scrollTop + inner.clientHeight < inner.scrollHeight - 1)) return;
+
+  const now = performance.now();
+  const direction = Math.sign(event.deltaY);
+  const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? geometry.height : 1;
+  const size = Math.abs(event.deltaY) * unit;
+  if (!event.cancelable) {
+    beginNativeScroll();
+    return;
+  }
+  if (isMomentum(direction, size, now)) {
+    event.preventDefault();
+    return;
+  }
+
+  const y = scrollY;
+  const zone = geometry.transitions.find(([a, b]) =>
+    direction > 0 ? y >= a && y < b : y > a && y <= b);
+  // Leave the timeline and tall sections native until a delta would cross
+  // their edge. Discard any excess so the first/last card stays in view.
+  if (!zone) {
+    const edge = direction > 0
+      ? geometry.stops.find(stop => stop > y && stop <= y + size)
+      : geometry.stops.findLast(stop => stop < y && stop >= y - size);
+    cancelMotion();
+    if (edge !== undefined) {
+      event.preventDefault();
+      settle(edge);
+      arrival = { direction, size, last: now, since: now };
+    }
+    return;
+  }
+
+  event.preventDefault();
+  if (drive?.direction !== direction || now - drive.last > motion.gestureGap) {
+    const [a, b] = zone;
+    const end = direction > 0 ? b : a;
+    // An extra tick in the same direction should not restart a running settle.
+    if (drive?.to === end) {
+      arrival = { direction, size, last: now, since: now };
+      return;
+    }
+    const fallback = pendingDestination(geometry.height) ?? (y - a < b - y ? a : b);
+    cancelMotion();
+    drive = {
+      direction, frame: now, from: y, distance: 0,
+      start: direction > 0 ? a : b, end, fallback
+    };
+  }
+  drive.last = now;
+  drive.size = size;
+  drive.distance += size;
+  const threshold = geometry.height * motion.resistance;
+  const resistance = Math.max(0, threshold - Math.abs(drive.from - drive.start));
+  const distance = Math.max(0, drive.distance - resistance);
+  drive.target = drive.from + direction * Math.min(distance, Math.abs(drive.end - drive.from));
+  requestPaint();
+}
+
+// Touch and keyboard keep their native scrolling. Settle after input and
+// native inertia stop, only if the page actually stopped inside a transition.
+function beginNativeScroll() {
+  if (menuOpen || project || lightbox.open || reducedMotion.matches) return;
+  if (nativeStart === null) {
+    cancelMotion();
+    nativeStart = scrollY;
+  }
+  scheduleNativeSettle();
+}
+
+function scheduleNativeSettle() {
+  if (nativeStart === null || touching) return;
+
+  clearTimeout(idleTimer);
+
+  idleTimer = setTimeout(() => {
+    const y = scrollY;
+
+    const zone = geometry.transitions.find(
+      ([a, b]) => y > a && y < b
+    );
+
+    nativeStart = null;
+
+    if (!zone) return;
+
+    const [a, b] = zone;
+    const range = geometry.height * motion.snapRange;
+
+    if (y - a <= range) {
+      settle(a);
+    } else if (b - y <= range) {
+      settle(b);
+    }
+  }, motion.gestureGap);
+}
+
+window.addEventListener('wheel', onWheel, { passive: false });
+window.addEventListener('touchstart', () => {
+  touching = true;
+  beginNativeScroll();
+}, { passive: true });
+function endTouch(event) {
+  touching = event.touches.length > 0;
+  scheduleNativeSettle();
+}
+window.addEventListener('touchend', endTouch, { passive: true });
+window.addEventListener('touchcancel', endTouch, { passive: true });
+window.addEventListener('keydown', event => {
+  if (!event.defaultPrevented && ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', ' ', 'Home', 'End'].includes(event.key)) {
+    beginNativeScroll();
+  }
+});
+window.addEventListener('scroll', () => {
+  requestPaint();
+  scheduleNativeSettle();
+}, { passive: true });
+// #endregion
+
+// Remap before the browser paints a clamped scroll position. ResizeObserver
+// also reports that same viewport resize, so skip its duplicate measurement.
 window.addEventListener('resize', measure);
-const observer = new ResizeObserver(measure);
-[stage, timeline, experience, contact, cv].forEach(el => observer.observe(el));
+const observer = new ResizeObserver(entries => {
+  if (entries.some(entry => entry.target === stage) &&
+    stage.clientWidth === geometry.width && stage.clientHeight === geometry.height) return;
+  measure();
+});
+[stage, timeline, cards[0], cards.at(-1), experience, contact, cv].forEach(el => observer.observe(el));
 document.fonts.ready.then(measure);
-all('.photos img, .cover img').forEach(img => img.addEventListener('load', measure));
 
 // Parallax applies only to the photos, never the type or touch input.
 const photos = all('.photos img');
@@ -163,12 +480,14 @@ window.addEventListener('pointermove', event => {
 }, { passive: true });
 document.documentElement.addEventListener('pointerleave', () => parallax(0, 0));
 reducedMotion.addEventListener('change', () => {
+  cancelMotion();
   parallax(0, 0);
-  paint();
+  measure();
 });
 
 // A menu can cover a project without altering its position or inner scroll.
 function syncLayers() {
+  if (menuOpen || project || lightbox.open) cancelMotion();
   document.body.classList.toggle('menu-open', menuOpen);
   document.body.classList.toggle('project-open', !!project);
   document.documentElement.classList.toggle('locked', menuOpen || !!project || lightbox.open);
@@ -182,18 +501,21 @@ function syncLayers() {
 function setMenu(open) {
   menuOpen = open;
   syncLayers();
+  if (!open) beginNativeScroll();
   focus(open ? links[currentSection] : toggle);
 }
 toggle.addEventListener('click', () => setMenu(!menuOpen));
 
 function goTo(top, smooth = true) {
-  window.scrollTo({ top, behavior: smooth && !reducedMotion.matches ? 'smooth' : 'instant' });
+  cancelMotion();
+  if (smooth && !reducedMotion.matches) settle(top);
+  else window.scrollTo(0, top);
 }
 
 function cardPosition(index) {
-  const { height, centers, width, travel, distance } = geometry;
+  const { zoom, centers, width, travel, distance } = geometry;
   const fraction = clamp((centers[index] - width / 2) / (distance || 1));
-  return height + Math.round(fraction * travel);
+  return zoom + Math.round(fraction * travel);
 }
 
 // Native Tab navigation reveals offscreen cards. Arrow keys move between neighbors.
@@ -201,8 +523,8 @@ timeline.addEventListener('focusin', event => {
   const card = event.target.closest('.project-card');
   if (!card || project || !card.matches(':focus-visible')) return;
   const rect = card.getBoundingClientRect();
-  if (rect.left < 0 || rect.right > geometry.width || scrollY < geometry.height - 1 ||
-      scrollY > geometry.height + geometry.travel + 1) {
+  if (rect.left < 0 || rect.right > geometry.width || scrollY < geometry.zoom - 1 ||
+    scrollY > geometry.zoom + geometry.travel + 1) {
     goTo(cardPosition(cards.indexOf(card)), false);
   }
 });
@@ -215,6 +537,17 @@ timeline.addEventListener('keydown', event => {
     focus(cards[next]);
   }
 });
+
+// Tab can land on a control while its section is still scaled or translated.
+// Reveal that section, retaining native focus scrolling inside a tall one.
+for (const section of [experience, contact, cv]) {
+  section.addEventListener('focusin', event => {
+    if (event.target === section || !event.target.matches(':focus-visible')) return;
+    const top = geometry[section.id];
+    const bottom = top + section.offsetHeight - geometry.height;
+    if (scrollY < top || scrollY > bottom) goTo(Math.max(top, Math.min(scrollY, bottom)), false);
+  });
+}
 
 // The panel starts at the actual card bounds, moves left, then opens to the right.
 // Reversing the same animation keeps the return path precise, even mid-transition.
@@ -364,7 +697,7 @@ document.addEventListener('keydown', event => {
 function navigate(hash, savedY, smooth = false) {
   const card = cards.find(item => '#' + item.getAttribute('aria-controls') === hash);
   const section = [home, projects, experience, contact, cv].find(el => '#' + el.id === hash) || home;
-  const top = section === projects ? geometry.height : section === home ? 0 : section.offsetTop;
+  const top = section === projects ? geometry.zoom : section === home ? 0 : section.offsetTop;
   if (lightbox.open) lightbox.close();
   if (menuOpen) setMenu(false);
   closeProject(true);

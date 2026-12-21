@@ -147,6 +147,7 @@
       <div class="experience-inner">
         <h2 id="experience-title">Experience</h2>
         <div class="jobs">
+          <!-- #region Borderless Studio -->
           <article class="exp-card glass">
             <button class="job" aria-expanded="false" aria-controls="responsibilities-1">
               <strong>Borderless Studio</strong>
@@ -156,70 +157,83 @@
             </button>
             <div class="responsibilities" id="responsibilities-1" tabindex="0" inert>
               <p>Ren’Py · Python</p>
-              <h3>Game interfaces</h3>
-              <p>I build and maintain game screens in Ren’Py, using Python and screen language to connect interface
-                elements to the game state.</p>
               <h3>Debugging</h3>
-              <p>I investigate bugs across interface code and game logic, then update how screens respond to player
-                input.</p>
-              <h3>Design changes</h3>
-              <p>I adjust existing menus and interactions as the design evolves.</p>
+              <p>Investigate and resolve UI and gameplay bugs in the existing codebase.</p>
+              <h3>Feature development</h3>
+              <p>Implement new features and update existing functionality based on design requirements.</p>
+              <h3>Collaboration</h3>
+              <p>Work with teammates to iterate on gameplay features and revise implementations based on feedback.</p>
             </div>
           </article>
+          <!-- #endregion -->
+
+          <!-- #region USC Games -->
           <article class="exp-card glass">
             <button class="job" aria-expanded="false" aria-controls="responsibilities-2">
               <strong>USC Games</strong>
               <span>Student Assistant</span>
-              <span>Sep 2026 – Present</span>
+              <span>Aug 2026 – Present</span>
               <span class="plus" aria-hidden="true"></span>
             </button>
             <div class="responsibilities" id="responsibilities-2" tabindex="0" inert>
               <p>CTIN 488 · USC Games</p>
-              <h3>Class support</h3>
-              <p>I track attendance and organize notes and course materials for students.</p>
-              <h3>Grading</h3>
-              <p>I maintain the grading sheets, record grades and prepare individual feedback files.</p>
-              <h3>Communication</h3>
-              <p>I update the course website, post class announcements and hold weekly office hours.</p>
+              <h3>Course operations</h3>
+              <p>Manage course materials and share updates with students.</p>
+              <h3>Student support</h3>
+              <p>Hold weekly office hours and help students work through questions and assignments.</p>
             </div>
           </article>
+          <!-- #endregion -->
+
+          <!-- #region Melanated Game Kitchen -->
           <article class="exp-card glass">
             <button class="job" aria-expanded="false" aria-controls="responsibilities-3">
               <strong>Melanated Game Kitchen</strong>
               <span>Programming Intern</span>
-              <span>May – Aug 2026</span>
+              <span>Jun 2026 – Aug 2026</span>
               <span class="plus" aria-hidden="true"></span>
             </button>
             <div class="responsibilities" id="responsibilities-3" tabindex="0" inert>
-              <p>Unity · C# · FMOD</p>
-              <h3>Camera &amp; arena boundaries</h3>
-              <p>I worked with designers and engineers to implement camera behavior and define where players could move
-                inside the arena.</p>
-              <h3>Gameplay events</h3>
-              <p>I connected music and sound effects to gameplay and animation events in Unity.</p>
-              <h3>Interface feedback</h3>
-              <p>I set up the FMOD integration and connected UI interactions to their sound cues.</p>
+              <p>Unity · C# · FMOD · Ren’Py · Python</p>
+              <h3>Gameplay programming</h3>
+              <p>Implemented gameplay features and camera behaviors in Unity to meet design requirements.</p>
+              <h3>Audio systems</h3>
+              <p>Built an FMOD audio system in Unity that crossfades background music during area and camera
+                transitions and plays sound effects for player movement and other interactions.</p>
+              <h3>Debugging &amp; maintenance</h3>
+              <p>Investigated and resolved bugs in a separate Ren’Py project.</p>
             </div>
           </article>
+          <!-- #endregion -->
+
+          <!-- #region Eastern Institute of Technology -->
           <article class="exp-card glass">
             <button class="job" aria-expanded="false" aria-controls="responsibilities-4">
               <strong>Eastern Institute of Technology</strong>
               <span>Research Intern</span>
-              <span>Aug 2024</span>
+              <span>August 2024</span>
               <span class="plus" aria-hidden="true"></span>
             </button>
             <div class="responsibilities" id="responsibilities-4" tabindex="0" inert>
-              <p>Arduino Uno · Computer vision · Ningbo, China</p>
-              <h3>Robot control</h3>
-              <p>I programmed the motors of a modular snake robot on an Arduino Uno, writing about 1,000 lines of
-                control code to keep each joint within its mechanical limits.</p>
-              <h3>Motion patterns</h3>
-              <p>I implemented forward movement, head lifting and coordinated serpentine motion.</p>
-              <h3>Visual inspection</h3>
-              <p>I collected and annotated images of surface defects for a burr detection project that used edge
-                detection and YOLOv8.</p>
+              <p>Ningbo, China</p>
+              <br>
+              <p>Independently developed comprehensive control code (<strong>approx. 1000 lines</strong>) for a modular
+                mechanical snake, programmed on <strong>Arduino Uno</strong>. Implemented motor twisting angles based on
+                mechanical constraints to prevent exceeding operational limits.</p>
+              <br>
+              <p>Successfully enabled sophisticated locomotion patterns, including <strong>forward movement, head
+                  lifting, and complex serpentine maneuvers</strong>, demonstrating a strong grasp of robotic
+                kinematics.</p>
+              <br>
+              <p>Participated in a <strong>burr detection project</strong> using both <strong>traditional computer
+                  vision (edge detection)</strong> and advanced <strong>deep learning models like YOLOv8</strong> to
+                identify surface defects.</p>
+              <br>
+              <p>Contributed to data collection and annotation for training the YOLOv8 model, enhancing detection
+                accuracy for intricate burr patterns.</p>
             </div>
           </article>
+          <!-- #endregion -->
         </div>
       </div>
     </section>
@@ -369,6 +383,7 @@
         </div>
       </article>
       <!-- #endregion -->
+
       <!-- #region nudge -->
       <article id="project-nudge" hidden>
         <div class="project-meta">
@@ -377,35 +392,79 @@
           <p>Unity · C# · FMOD</p>
           <div class="store-links">
             <a class="glass" href="https://store.steampowered.com/app/4516490/nudge/" target="_blank"
-              rel="noopener noreferrer">View on Steam<span aria-hidden="true">↗</span></a>
+              rel="noopener noreferrer">
+              View on Steam<span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
+
         <div class="project-copy">
           <h2 id="nudge-title">nudge</h2>
           <p>USC Games MFA Capstone</p>
-          <p>Built robust gameplay systems focused on precision, player feedback, and production-ready usability.
-            Implemented <strong>pixel-perfect colliders</strong> for all prefabs, <strong>FMOD audio
-              implementation</strong>,
-            an <strong>in-game screenshot mode</strong>, and an ongoing <strong>save system</strong>.</p>
+
+          <p>
+            Designed and implemented core gameplay systems, including
+            a <strong>persistent save/load system</strong>,
+            <strong>pixel-perfect 2D colliders</strong>,
+            <strong>FMOD audio integration</strong>, and
+            an <strong>in-game screenshot mode</strong>.
+          </p>
+
           <h3>Key Engineering Contributions</h3>
+
           <ul>
-            <li><strong>Physics &amp; Interaction:</strong> Generated pixel-perfect 2D colliders for all asset
-              prefabs, ensuring precise gameplay mechanics.</li>
-            <li><strong>Tools Development:</strong> Developed a dedicated <strong>Screenshot Mode</strong> feature,
-              allowing for high-resolution capture and camera control.</li>
-            <li><strong>Audio Systems:</strong> Integrated comprehensive audio functionality using
-              <strong>FMOD</strong>, handling all SFX events and dynamic music playback.
+            <li>
+              <strong>Save &amp; Load System:</strong>
+              Designed and implemented a persistent save/load system
+              that serializes and restores object positions, rotations,
+              inventory state, and gameplay progression.
+              Supported specialized object states, including gacha
+              flip states and hanging objects attached to their
+              corresponding handles.
             </li>
-            <li><strong>Save System:</strong> Currently developing save functionality to support persistent player
-              progress and reliable state restoration.</li>
+
+            <li>
+              <strong>World State Persistence:</strong>
+              Implemented narrative-driven world state reconstruction,
+              maintaining consistency between saved object states
+              and changes to the environment throughout the story.
+            </li>
+
+            <li>
+              <strong>Physics &amp; Interaction:</strong>
+              Generated pixel-perfect 2D colliders for asset prefabs,
+              enabling precise object interactions.
+            </li>
+
+            <li>
+              <strong>Audio Systems:</strong>
+              Integrated FMOD music and sound effects across object
+              interactions, animations, UI, unboxing sequences,
+              and narrative events.
+            </li>
+
+            <li>
+              <strong>Screenshot Mode:</strong>
+              Developed an in-game screenshot feature with
+              high-resolution image capture and camera controls.
+            </li>
           </ul>
+
           <div class="gallery" aria-label="nudge gallery">
-            <a href="images/nudge1.jpg"><img src="images/nudge1.jpg" alt="nudge game overview" loading="lazy"></a>
-            <a href="images/nudge2.png"><img src="images/nudge2.png" alt="nudge title screen" loading="lazy"></a>
-            <a href="images/nudge3.jpg"><img src="images/nudge3.jpg" alt="nudge exhibition setup" loading="lazy"></a>
+            <a href="images/nudge1.jpg">
+              <img src="images/nudge1.jpg" alt="nudge game overview" loading="lazy">
+            </a>
+            <a href="images/nudge2.png">
+              <img src="images/nudge2.png" alt="nudge title screen" loading="lazy">
+            </a>
+            <a href="images/nudge3.jpg">
+              <img src="images/nudge3.jpg" alt="nudge exhibition setup" loading="lazy">
+            </a>
           </div>
         </div>
       </article>
+      <!-- #endregion -->
+
       <!-- #endregion -->
       <!-- #region AstroChef -->
       <article id="project-astrochef" hidden>
