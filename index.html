@@ -390,10 +390,13 @@
           <strong>Game Engineer</strong>
           <p>Sep 2025 – Aug 2026</p>
           <p>Unity · C# · FMOD</p>
-          <div class="store-links">
+          <div class="store-links" style="display: grid; margin-top: clamp(12px, 10vw - 64px, min(6.5svh, 60px));">
             <a class="glass" href="https://store.steampowered.com/app/4516490/nudge/" target="_blank"
               rel="noopener noreferrer">
               View on Steam<span aria-hidden="true">↗</span>
+            </a>
+            <a class="glass" href="https://11ee.itch.io/nudge" target="_blank" rel="noopener noreferrer">
+              View on itch.io<span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
@@ -402,52 +405,59 @@
           <h2 id="nudge-title">nudge</h2>
           <p>USC Games MFA Capstone</p>
 
+          <h3>Save &amp; Load</h3>
           <p>
-            Designed and implemented core gameplay systems, including
-            a <strong>persistent save/load system</strong>,
-            <strong>pixel-perfect 2D colliders</strong>,
-            <strong>FMOD audio integration</strong>, and
-            an <strong>in-game screenshot mode</strong>.
+            In <em>nudge</em>, players collect gachas and arrange them in a room
+            that changes as the story unfolds. Built a two-slot save system
+            that remembers where players left each gacha.
           </p>
-
-          <h3>Key Engineering Contributions</h3>
-
           <ul>
             <li>
-              <strong>Save &amp; Load System:</strong>
-              Designed and implemented a persistent save/load system
-              that serializes and restores object positions, rotations,
-              inventory state, and gameplay progression.
-              Supported specialized object states, including gacha
-              flip states and hanging objects attached to their
-              corresponding handles.
+              <strong>Identical gachas.</strong> Players can keep one copy in
+              their inventory and place another on a shelf. Used the level
+              and item list index to give each copy a unique ID.
             </li>
-
             <li>
-              <strong>World State Persistence:</strong>
-              Implemented narrative-driven world state reconstruction,
-              maintaining consistency between saved object states
-              and changes to the environment throughout the story.
+              <strong>Physics on reload.</strong> To keep gachas from sliding or
+              spinning on load, first pause 2D physics, cleared their velocities,
+              and restored their positions, rotations, and flip states.
             </li>
-
             <li>
-              <strong>Physics &amp; Interaction:</strong>
-              Generated pixel-perfect 2D colliders for asset prefabs,
-              enabling precise object interactions.
+              <strong>Hanging gachas.</strong> Restore gachas and pegs first,
+              then used saved peg IDs to reattach each gacha to the right peg.
             </li>
-
             <li>
-              <strong>Audio Systems:</strong>
-              Integrated FMOD music and sound effects across object
-              interactions, animations, UI, unboxing sequences,
-              and narrative events.
+              <strong>Story events.</strong> Separated loading a save from
+              starting a level so story events wouldn’t rearrange the room
+              a second time.
             </li>
+          </ul>
 
+          <h3>Audio Systems (FMOD)</h3>
+          <ul>
             <li>
-              <strong>Screenshot Mode:</strong>
-              Developed an in-game screenshot feature with
-              high-resolution image capture and camera controls.
+              <strong>Audio playback.</strong> Built an AudioManager to play
+              music and sound effects across gameplay and UI. Kept all FMOD
+              event references in a singleton shared by gameplay and UI scripts.
             </li>
+            <li>
+              <strong>Collision sounds.</strong> Used Unity’s 2D collision
+              system to trigger impact sounds when toys hit other objects.
+            </li>
+            <li>
+              <strong>Level music.</strong> Linked background music to the
+              current level so the soundtrack changes as players progress.
+            </li>
+            <li>
+              <strong>Volume settings.</strong> Saved and restored separate
+              music and sound effect levels for each save slot.
+            </li>
+          </ul>
+
+          <h3>Additional Features</h3>
+          <ul>
+            <li>Generated pixel-perfect 2D colliders to match each sprite’s outline.</li>
+            <li>Built a screenshot mode with camera controls and high-resolution capture.</li>
           </ul>
 
           <div class="gallery" aria-label="nudge gallery">
