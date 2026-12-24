@@ -62,56 +62,181 @@ function inStage(element) {
   return { x, y, width: element.offsetWidth, height: element.offsetHeight };
 }
 
+// Create a viewport for the scrolling timeline
+const timelineWindow = document.createElement('div');
+timelineWindow.className = 'timeline-window';
+timeline.before(timelineWindow);
+timelineWindow.append(timeline);
+
+function measureTimeline(width) {
+  // Use the computed CSS layout to determine scroll direction
+  const vertical =
+    getComputedStyle(timeline).flexDirection === 'column';
+
+  const start = vertical ? inStage(timelineWindow).y : 0;
+
+  const span = vertical
+    ? timelineWindow.clientHeight
+    : width;
+
+  const length = vertical
+    ? timeline.offsetHeight
+    : timeline.offsetWidth;
+
+  const distance = Math.max(0, length - span);
+
+  // Keep vertical scrolling at a natural 1:1 ratio
+  const travel = vertical
+    ? distance
+    : Math.round(distance * 1.55);
+
+  // Measure card centers along the active scroll axis
+  const centers = cards.map(card => {
+    const box = inStage(vertical ? card.parentElement : card);
+
+    return vertical
+      ? box.y + box.height / 2
+      : box.x + box.width / 2;
+  });
+
+  return {
+    vertical,
+    start,
+    span,
+    distance,
+    travel,
+    centers
+  };
+}
+
 function measure() {
   const height = stage.clientHeight;
   const width = stage.clientWidth;
   const previous = geometry;
-  const resized = previous && (width !== previous.width || height !== previous.height);
-  // Resizing may clamp scrollY. For a motion preference change, use the live
-  // position before updating the journey, even if its paint is still queued.
+
+  const resized = previous && (
+    width !== previous.width ||
+    height !== previous.height
+  );
+
+  // Preserve scroll progress during viewport resizing
   const y = resized ? previous.y : scrollY;
-  const distance = Math.max(0, timeline.offsetWidth - width);
-  const travel = Math.round(distance * 1.55);
-  const zoom = reducedMotion.matches ? height : Math.round(height * motion.zoomDistance);
+
+  const track = measureTimeline(width);
+  const { travel } = track;
+
+  const zoom = reducedMotion.matches
+    ? height
+    : Math.round(height * motion.zoomDistance);
+
   journey.style.setProperty('--travel', travel + 'px');
   journey.style.setProperty('--zoom', zoom + 'px');
+
   const pdf = $('.cv-wrapper').getBoundingClientRect();
-  const lastCover = inStage(cards.at(-1).querySelector('.cover'));
-  lastCover.x -= distance;
+
+  const lastCover = inStage(
+    cards.at(-1).querySelector('.cover')
+  );
+
+  // Adjust the final zoom target along the active axis
+  lastCover[track.vertical ? 'y' : 'x'] -= track.distance;
+
   geometry = {
-    width, height, distance, travel, zoom, lastCover, workHeight: experience.offsetHeight,
-    target: inStage(cards[0].querySelector('.cover')),
-    centers: cards.map(card => inStage(card).x + card.offsetWidth / 2),
-    experience: experience.offsetTop, contact: contact.offsetTop, cv: cv.offsetTop,
-    pdfTop: pdf.top + scrollY, pdfBottom: pdf.bottom + scrollY,
+    width,
+    height,
+    ...track,
+    zoom,
+    lastCover,
+
+    workHeight: experience.offsetHeight,
+
+    target: inStage(
+      cards[0].querySelector('.cover')
+    ),
+
+    experience: experience.offsetTop,
+    contact: contact.offsetTop,
+    cv: cv.offsetTop,
+
+    pdfTop: pdf.top + scrollY,
+    pdfBottom: pdf.bottom + scrollY,
+
     controls: [wordmark, toggle].map(element => {
       const rect = element.getBoundingClientRect();
       const x = rect.left + rect.width / 2;
-      return { element, y: rect.top + rect.height / 2, overPDF: x > pdf.left && x < pdf.right };
+
+      return {
+        element,
+        y: rect.top + rect.height / 2,
+        overPDF: x > pdf.left && x < pdf.right
+      };
     })
   };
 
-  // Only these intervals settle. Gaps are the free timeline and the extra
-  // reading space inside any section taller than the viewport.
-  const { experience: work, contact: reach, cv: resume } = geometry;
+  // Define section transition intervals
+  const {
+    experience: work,
+    contact: reach,
+    cv: resume
+  } = geometry;
+
   geometry.transitions = [
-    [0, zoom], [zoom + travel, work], [reach - height, reach], [resume - height, resume]
+    [0, zoom],
+    [zoom + travel, work],
+    [reach - height, reach],
+    [resume - height, resume]
   ];
-  geometry.stops = [...geometry.transitions.flat(), resume + cv.offsetHeight - height];
+
+  geometry.stops = [
+    ...geometry.transitions.flat(),
+    resume + cv.offsetHeight - height
+  ];
 
   const rows = jobs.map(job => job.offsetTop);
-  jobs.forEach((job, i) => job.style.setProperty('--rise', (rows[0] - rows[i]) + 'px'));
-  if (previous && (resized || geometry.stops.some((stop, i) => stop !== previous.stops[i]))) {
-    // Preserve the fraction of the current interval, including behind a panel.
+
+  jobs.forEach((job, i) => {
+    job.style.setProperty(
+      '--rise',
+      (rows[0] - rows[i]) + 'px'
+    );
+  });
+
+  // Preserve relative scroll progress after orientation changes
+  if (
+    previous &&
+    (
+      resized ||
+      geometry.stops.some(
+        (stop, i) => stop !== previous.stops[i]
+      )
+    )
+  ) {
     const i = previous.stops.findIndex(stop => stop >= y);
     const start = previous.stops[i - 1] || 0;
-    const fraction = (y - start) / (previous.stops[i] - start || 1);
+
+    const fraction =
+      (y - start) / (previous.stops[i] - start || 1);
+
     const next = geometry.stops[i - 1] || 0;
-    const destination = previous.stops.indexOf(pendingDestination(previous.height));
+
+    const destination = previous.stops.indexOf(
+      pendingDestination(previous.height)
+    );
+
     cancelMotion();
-    window.scrollTo(0, i < 0 ? geometry.stops.at(-1) : next + fraction * (geometry.stops[i] - next));
-    if (destination >= 0) settle(geometry.stops[destination]);
+
+    window.scrollTo(
+      0,
+      i < 0
+        ? geometry.stops.at(-1)
+        : next + fraction * (geometry.stops[i] - next)
+    );
+
+    if (destination >= 0) {
+      settle(geometry.stops[destination]);
+    }
   }
+
   paint();
 }
 // #endregion
@@ -196,8 +321,12 @@ function paint() {
   paintExperience(release, y);
   paintContact(intoContact);
 
+  // Move the timeline along the active scroll axis
   const offset = browse * distance;
-  timeline.style.transform = `translate3d(${-offset}px, 0, 0)`;
+
+  timeline.style.transform = geometry.vertical
+    ? `translate3d(0, ${-offset}px, 0)`
+    : `translate3d(${-offset}px, 0, 0)`;
   const visible = ramp(shrink, .14, .94) * (1 - ramp(release, .08, .87));
   projects.style.opacity = visible;
   projects.style.pointerEvents = visible > .75 ? 'auto' : 'none';
@@ -463,7 +592,16 @@ const observer = new ResizeObserver(entries => {
     stage.clientWidth === geometry.width && stage.clientHeight === geometry.height) return;
   measure();
 });
-[stage, timeline, cards[0], cards.at(-1), experience, contact, cv].forEach(el => observer.observe(el));
+// Observe layout changes across all project cards
+[
+  stage,
+  timelineWindow,
+  timeline,
+  ...cards,
+  experience,
+  contact,
+  cv
+].forEach(el => observer.observe(el));
 document.fonts.ready.then(measure);
 
 // Parallax applies only to the photos, never the type or touch input.
@@ -513,25 +651,74 @@ function goTo(top, smooth = true) {
 }
 
 function cardPosition(index) {
-  const { zoom, centers, width, travel, distance } = geometry;
-  const fraction = clamp((centers[index] - width / 2) / (distance || 1));
+  const {
+    zoom,
+    centers,
+    start,
+    span,
+    travel,
+    distance
+  } = geometry;
+
+  // Center the selected card within the visible timeline
+  const fraction = clamp(
+    (centers[index] - start - span / 2) /
+    (distance || 1)
+  );
+
   return zoom + Math.round(fraction * travel);
 }
 
-// Native Tab navigation reveals offscreen cards. Arrow keys move between neighbors.
+// Reveal offscreen cards during keyboard navigation
 timeline.addEventListener('focusin', event => {
   const card = event.target.closest('.project-card');
-  if (!card || project || !card.matches(':focus-visible')) return;
-  const rect = card.getBoundingClientRect();
-  if (rect.left < 0 || rect.right > geometry.width || scrollY < geometry.zoom - 1 ||
-    scrollY > geometry.zoom + geometry.travel + 1) {
+
+  if (!card || project || !card.matches(':focus-visible')) {
+    return;
+  }
+
+  const { vertical, start, span } = geometry;
+
+  const rect = (
+    vertical ? card.parentElement : card
+  ).getBoundingClientRect();
+
+  const clipped = vertical
+    ? rect.top < start || rect.bottom > start + span
+    : rect.left < 0 || rect.right > span;
+
+  if (
+    clipped ||
+    scrollY < geometry.zoom - 1 ||
+    scrollY > geometry.zoom + geometry.travel + 1
+  ) {
     goTo(cardPosition(cards.indexOf(card)), false);
   }
 });
+
+// Match keyboard navigation to the timeline orientation
 timeline.addEventListener('keydown', event => {
-  if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+  const forward = geometry.vertical
+    ? 'ArrowDown'
+    : 'ArrowRight';
+
+  const backward = geometry.vertical
+    ? 'ArrowUp'
+    : 'ArrowLeft';
+
+  if (![forward, backward, 'Home', 'End'].includes(event.key)) {
+    return;
+  }
+
   const index = cards.indexOf(document.activeElement);
-  const next = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: cards.length - 1 }[event.key];
+
+  const next = {
+    [forward]: index + 1,
+    [backward]: index - 1,
+    Home: 0,
+    End: cards.length - 1
+  }[event.key];
+
   if (cards[next]) {
     event.preventDefault();
     focus(cards[next]);

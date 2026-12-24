@@ -1501,3 +1501,139 @@ h1 span {
     animation: none !important;
   }
 }
+
+/* #region Responsive Project Timeline */
+
+/* Reduce horizontal spacing between project cards */
+#projects {
+  --gap: clamp(18px, 2.5vw, 44px);
+}
+
+#projects .timeline-window {
+  display: contents;
+}
+
+/* Landscape layout */
+@media (orientation: landscape) {
+  .timeline .project-status {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: -.03em;
+    font-size: clamp(16px, 1.65vw, 24px);
+    top: max(12px, var(--stem) * .62);
+  }
+
+  .timeline li:nth-child(even) .project-status {
+    top: auto;
+    bottom: max(12px, var(--stem) * .48);
+  }
+}
+
+/* Portrait layout */
+@media (orientation: portrait) {
+  #projects {
+    --gap: clamp(28px, 4svh, 44px);
+    --rail: clamp(26px, 7.5vw, 44px);
+    --label-height: clamp(22px, 3svh, 30px);
+    --heading-size: clamp(28px, 4.5svh, 50px);
+  }
+
+  #projects h2 {
+    top: var(--clearance);
+    transform: none;
+    font-size: var(--heading-size);
+  }
+
+  /* Keep the scrolling timeline below the fixed heading */
+  #projects .timeline-window {
+    display: block;
+    position: absolute;
+    inset: calc(var(--clearance) + 1.1 * var(--heading-size) + 10px) 0 0;
+    overflow: clip;
+  }
+
+  /* Remove the horizontal timeline */
+  #projects::before {
+    content: none;
+  }
+
+  /* Stack all projects vertically */
+  #projects .timeline {
+    position: relative;
+    inset: auto;
+    flex-direction: column;
+    width: min(66%, 380px);
+    margin-inline: auto;
+    padding: 8px 0 max(32px, 5svh, env(safe-area-inset-bottom)) var(--rail);
+  }
+
+  #projects .timeline li {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  /* Position timeline markers on the left */
+  #projects .timeline li::before,
+  #projects .timeline li::after {
+    left: calc(-1 * var(--rail));
+    top: calc(var(--label-height) / 2);
+    bottom: auto;
+  }
+
+  /* Connect consecutive timeline markers */
+  #projects .timeline li::before {
+    width: 1.5px;
+    height: calc(100% + var(--gap));
+  }
+
+  /* Stop the timeline at the last project */
+  #projects .timeline li:last-child::before {
+    content: none;
+  }
+
+  #projects .timeline li::after {
+    translate: -50% -50%;
+  }
+
+  /* Place dates and project statuses above each card */
+  #projects .timeline li :is(time, .project-status) {
+    position: static;
+    order: -1;
+    font-size: clamp(16px, 2.2svh, 21px);
+    font-weight: 700;
+    line-height: var(--label-height);
+    text-align: left;
+  }
+
+  /* Remove alternating card positions */
+  #projects .timeline li .project-card {
+    position: relative;
+    inset: auto;
+    width: 100%;
+  }
+
+  /* Adjust card proportions for portrait screens */
+  #projects .project-card .cover {
+    max-height: 24svh;
+  }
+
+  #projects .project-card strong {
+    font-size: clamp(17px, 7cqw, 25px);
+  }
+
+  #projects .project-card:has(.alchemist) strong {
+    font-size: clamp(15px, 6cqw, 22px);
+    line-height: 1.35;
+  }
+
+  #projects .project-card>span:last-child {
+    display: block;
+    font-size: clamp(14px, 5.3cqw, 18px);
+  }
+}
+
+/* #endregion */
