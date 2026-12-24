@@ -562,6 +562,149 @@ function scheduleNativeSettle() {
   }, motion.gestureGap);
 }
 
+// #region Bidirectional Timeline Scrolling
+
+// Only enable horizontal input within the landscape timeline
+function canPanTimeline() {
+  return geometry &&
+    !geometry.vertical &&
+    geometry.distance > 0 &&
+    !menuOpen &&
+    !project &&
+    !lightbox.open &&
+    scrollY >= geometry.zoom &&
+    scrollY <= geometry.zoom + geometry.travel;
+}
+
+// Map horizontal movement to the existing scroll position
+// Restrict horizontal scrolling to the project timeline
+function panTimeline(dx) {
+  const { zoom, travel, distance } = geometry;
+
+  const next = scrollY + dx * travel / distance;
+
+  // Keep horizontal movement within timeline boundaries
+  const clamped = Math.max(
+    zoom,
+    Math.min(zoom + travel, next)
+  );
+
+  cancelMotion();
+  window.scrollTo(0, clamped);
+}
+
+// Handle trackpads, horizontal wheels and Shift + wheel
+window.addEventListener('wheel', event => {
+  if (
+    !canPanTimeline() ||
+    event.defaultPrevented ||
+    !event.cancelable ||
+    event.ctrlKey ||
+    event.metaKey
+  ) return;
+
+  const {
+    deltaMode,
+    deltaX,
+    deltaY,
+    shiftKey
+  } = event;
+
+  // Use the dominant axis to avoid double scrolling
+  const sideways = Math.abs(deltaX) > Math.abs(deltaY);
+
+  if (!sideways && !shiftKey) return;
+
+  const dx = sideways ? deltaX : deltaY;
+
+  const unit = deltaMode === 1
+    ? 16
+    : deltaMode === 2
+      ? geometry.width
+      : 1;
+
+  event.preventDefault();
+
+  panTimeline(dx * unit);
+
+}, { passive: false });
+
+// #region Touch Gestures
+
+let swipe = null;
+
+// Record the initial touch position
+projects.addEventListener('touchstart', event => {
+  swipe = null;
+
+  if (
+    !canPanTimeline() ||
+    event.touches.length !== 1
+  ) return;
+
+  const { clientX, clientY } = event.touches[0];
+
+  swipe = {
+    x: clientX,
+    y: clientY,
+    horizontal: false
+  };
+
+}, { passive: true });
+
+// Lock each swipe to its initial direction
+projects.addEventListener('touchmove', event => {
+  if (
+    !swipe ||
+    !canPanTimeline() ||
+    event.touches.length !== 1
+  ) {
+    swipe = null;
+    return;
+  }
+
+  const { clientX, clientY } = event.touches[0];
+
+  const dx = swipe.x - clientX;
+  const dy = swipe.y - clientY;
+
+  if (!swipe.horizontal) {
+    // Ignore small movements to preserve normal taps
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 6) {
+      return;
+    }
+
+    // Leave vertical gestures to native scrolling
+    if (Math.abs(dy) >= Math.abs(dx)) {
+      swipe = null;
+      return;
+    }
+
+    swipe.horizontal = true;
+  }
+
+  if (event.cancelable) {
+    event.preventDefault();
+  }
+
+  swipe.x = clientX;
+
+  panTimeline(dx);
+
+}, { passive: false });
+
+// Reset gesture state
+projects.addEventListener('touchend', () => {
+  swipe = null;
+});
+
+projects.addEventListener('touchcancel', () => {
+  swipe = null;
+});
+
+// #endregion
+// #endregion
+
 window.addEventListener('wheel', onWheel, { passive: false });
 window.addEventListener('touchstart', () => {
   touching = true;

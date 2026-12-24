@@ -1634,6 +1634,20 @@ h1 span {
     display: block;
     font-size: clamp(14px, 5.3cqw, 18px);
   }
+
+  /* Allow custom horizontal swipes while preserving native vertical scrolling */
+  @media (orientation: landscape) {
+    #projects {
+      touch-action: pan-y pinch-zoom;
+    }
+  }
+
+  /* Prevent browser back and forward swipe gestures */
+  @media (orientation: landscape) {
+    html {
+      overscroll-behavior-x: none;
+    }
+  }
 }
 
 /* #endregion */
